@@ -1,0 +1,482 @@
+﻿Resumen,Clave de incidencia,ID de la incidencia,Tipo de Incidencia,Estado,Clave del proyecto,Nombre del proyecto,Tipo de proyecto,Responsable del proyecto,ID del responsable del proyecto,Descripción del proyecto,Prioridad,Resolución,Persona asignada,ID de la persona asignada,Informador,ID del informador,Creador,ID del creador,Creada,Actualizada,Vista por Última Vez,Resuelta,Fecha de vencimiento,Votos,Descripción,Entorno,Interesados,ID de los interesados,Estimación original,Trabajo restante estimado,Tiempo Trabajado,Relación de trabajo,Σ Estimación original,Σ Trabajo restante estimado,Σ Tiempo empleado,Nivel de Seguridad,Adjunto,Campo personalizado (Actual end),Campo personalizado (Actual start),Campo personalizado (Aprobaciones),Campo personalizado (Change reason),Campo personalizado (Change risk),Campo personalizado (Change type),Campo personalizado (Epic Color),Campo personalizado (Epic Name),Campo personalizado (Epic Status),Campo personalizado (Formularios abiertos),Campo personalizado (Formularios bloqueados),Campo personalizado (Formularios enviados),Campo personalizado (Impact),Campo personalizado (Issue color),Campo personalizado (Metas),Campo personalizado (Project overview key),Campo personalizado (Project overview status),Campo personalizado (Rank),Campo personalizado (Request Type),Campo personalizado (Sentiment),Campo personalizado (Start date),Campo personalizado (Story Points),Campo personalizado (Story point estimate),Campo personalizado (Target end),Campo personalizado (Target start),Campo personalizado (Team),Campo personalizado (Total de formularios),Campo personalizado (Vulnerability),Campo personalizado ([CHART] Date of First Response),Campo personalizado ([CHART] Time in Status),Campo personalizado (development),Campo personalizado (Áreas de enfoque),Categoría de estado,Categoría de estado cambiada
+La API permite agregar un quantity con símbolo negativo a un kit en el endpoint api/v1/kits/:id/products,ANA-2,10324,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 9:10 PM,24/abr/26 9:17 PM,25/abr/26 9:07 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un quantity con un ID existente a un kit válido, La API permite agregar un quantity en formato de símbolos y devuelve un código *200 OK,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado  que indica que al enviar un quantity en formato de símbolo, el sistema debe responder con *400 Bad Request.*
+
+📌*Pasos a Reproducir:*
+
+# Crear o identificar un kit existente (por ejemplo: un id=7).
+# Abrir Postman.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/api/v1/kits/7/products.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+  ""productsList"": [
+    {
+      ""id"": 1,
+      ""quantity"": """"
+    }
+  ]
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* La API debe rechazar la solicitud.
+* Se debe devolver el código *400 Bad Request.*
+* El mensaje debe indicar que el queantity no es válido.
+
+📌*Resultado actual:* 
+
+* La API acepta la solicitud.
+* Se devuelve el código *200 OK.*
+* El sistema valida que el producto existe.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: api/v1/kits/:id/products",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@6c5f22f1,,,,,,,,,,,orange,,,,0|i0004v:,,,,,,,,,,,,,,,Por hacer,24/abr/26 9:10 PM
+La API permite agregar un deliveryTime fuera de rango horario superior en el endpoint /order-and-go/v1/delivery,ANA-3,10325,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 9:34 PM,24/abr/26 11:32 PM,24/abr/26 11:40 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un DeliveryTime fuera de rango horario (8-22), la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un DeliveryTime fuera de rango horario (8-22), el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": 8,
+    ""productsCount"": 8,
+    ""productsWeight"": 3
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* No se agrega correctamente el DeliveryTime.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el DeliveryTime.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.
+
+!image-20260425-013431.png|width=671,alt=""image-20260425-013431.png""!",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 9:34 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-013431.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10297,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@5d5fd484,,,,,,,,,,,teal,,,,0|i00053:,,,,,,,,,,,,,,,Por hacer,24/abr/26 9:34 PM
+La API permite agregar un deliveryTime fuera de rango horario inferior en el endpoint /order-and-go/v1/delivery,ANA-4,10326,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 9:40 PM,24/abr/26 11:33 PM,24/abr/26 11:32 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un DeliveryTime fuera de rango horario inferior, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un DeliveryTime fuera de rango horario, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"":23,
+    ""productsCount"": 8,
+    ""productsWeight"": 3
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* Se agrega correctamente el DeliveryTime.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el DeliveryTime.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.
+
+!image-20260425-014002.png|width=671,alt=""image-20260425-014002.png""!",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 9:40 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-014002.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10298,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@2c7b2407,,,,,,,,,,,dark_purple,,,,0|i0005b:,,,,,,,,,,,,,,,Por hacer,24/abr/26 9:40 PM
+La API permite agregar un deliveryTime negativo el endpoint /order-and-go/v1/delivery,ANA-8,10330,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 10:10 PM,24/abr/26 11:33 PM,24/abr/26 11:33 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un DeliveryTime negativo, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un DeliveryTime con número negativo, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": -1,
+    ""productsCount"": 7,
+    ""productsWeight"": 3
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* No se agrega correctamente el DeliveryTime.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el DeliveryTime.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 10:10 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;Error-DeliveryTime negativo.jpg;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10300,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@4501e125,,,,,,,,,,,dark_orange,,,,0|i0005j:,,,,,,,,,,,,,,,Por hacer,24/abr/26 10:10 PM
+La API permite agregar un productsCount con 0 artículo el endpoint /order-and-go/v1/delivery,ANA-9,10331,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 10:37 PM,24/abr/26 11:34 PM,24/abr/26 11:34 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un productsCount con 0 artículo, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un productsCount con 0 artículo, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": 8,
+    ""productsCount"": 0,
+    ""productsWeight"": 3
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* Se agrega correctamente el productsCount.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el productsCount .
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 10:37 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-023737.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10302,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@50dc0bde,,,,,,,,,,,dark_purple,,,,0|i0005r:,,,,,,,,,,,,,,,Por hacer,24/abr/26 10:37 PM
+La API permite agregar un productsCount con 16 artículo el endpoint /order-and-go/v1/delivery,ANA-10,10332,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 10:44 PM,24/abr/26 11:35 PM,24/abr/26 11:35 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un productsCount con 16 artículo, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un productsCount con 16 artículo, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": 8,
+    ""productsCount"": 16,
+    ""productsWeight"": 3
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* Se agrega correctamente el productsCount.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el productsCount.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 10:40 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-024045.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10304,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@7c5ae65f,,,,,,,,,,,dark_blue,,,,0|i0005z:,,,,,,,,,,,,,,,Por hacer,24/abr/26 10:44 PM
+La API permite agregar un ProductsCount negativo el endpoint /order-and-go/v1/delivery,ANA-11,10333,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 10:48 PM,24/abr/26 11:35 PM,24/abr/26 11:35 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un ProductsCount negativo, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un  ProductsCount con número negativo, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": 8,
+    ""productsCount"": -1,
+    ""productsWeight"": 3
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* No se agrega correctamente el ProductsCount.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el ProductsCount.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.",,,,,,,,,,,,24/abr/26 10:47 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-024720.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10306,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@2f782ed7,,,,,,,,,,,teal,,,,0|i00067:,,,,,,,,,,,,,,,Por hacer,24/abr/26 10:48 PM
+La API permite agregar un productsWeight con peso fuera de rango superior en el endpoint /order-and-go/v1/delivery,ANA-12,10334,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 11:02 PM,24/abr/26 11:02 PM,24/abr/26 11:35 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un productsWeight con peso fuera de rango superior, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un productsWeight con peso fuera de rango superior, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": 7,
+    ""productsCount"": 10,
+    ""productsWeight"": 3.1
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* Se agrega correctamente el productsWeight.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el productsWeight.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 11:02 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-030203.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10308,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@7b389841,,,,,,,,,,,dark_orange,,,,0|i0006f:,,,,,,,,,,,,,,,Por hacer,24/abr/26 11:02 PM
+La API permite agregar un productsWeight con peso fuera de rango inferior en el endpoint /order-and-go/v1/delivery,ANA-13,10335,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 11:04 PM,24/abr/26 11:40 PM,24/abr/26 11:40 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un productsWeight con peso fuera de rango superior, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un productsWeight con peso fuera de rango superior, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": 8,
+    ""productsCount"": 7,
+    ""productsWeight"": 6.1
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* Se agrega correctamente el productsWeight.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el productsWeight.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 11:04 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-030439.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10310,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@736f666f,,,,,,,,,,,blue,,,,0|i0006n:,,,,,,,,,,,,,,,Por hacer,24/abr/26 11:04 PM
+La API permite agregar un productsWeight negativo en el endpoint /order-and-go/v1/delivery,ANA-14,10336,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,24/abr/26 11:32 PM,24/abr/26 11:40 PM,24/abr/26 11:40 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un productsWeight negativo, la API procesa la solicitud exitosamente y devuelve un código *200 OK* con un campo *isItPossibleToDeliver: True,* cuando debería rechazar la solicitud con un error de validación.
+
+Esto contradice el requerimiento esperado que indica que al enviar un productsWeight negativo, el sistema debe responder con un código *200 OK* y un campo *isItPossibleToDeliver: False.*
+
+📌*Pasos a Reproducir:*
+
+# Abrir Postman.
+# Crear o identificar un pedido en Orden And Go.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/order-and-go/v1/delivery.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+    ""deliveryTime"": 8,
+    ""productsCount"": 7,
+    ""productsWeight"": -3
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: False.
+* Se agrega correctamente el productsWeight negativo.
+
+📌*Resultado actual:* 
+
+* Código de respuesta: 200 OK.
+* Campo isItPossibleToDeliver: True.
+* Se agrega correctamente el productsWeight negativo.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: /order-and-go/v1/delivery.",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,24/abr/26 11:15 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260425-031526.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10312,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@73841eb5,,,,,,,,,,,dark_blue,,,,0|i0006v:,,,,,,,,,,,,,,,Por hacer,24/abr/26 11:32 PM
+La API no permite agregar un quantity no numérico a un kit en el endpoint api/v1/kits/:id/products,ANA-15,10369,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,25/abr/26 8:56 PM,25/abr/26 8:56 PM,25/abr/26 8:56 PM,,,0,"📌*Descripción:*
+
+Al intentar agregar un quantity no numérico a un kit válido, La API no permite agregar un quantity en formato no númerico y devuelve un código *500 internal server error.*
+
+Esto contradice el requerimiento esperado  que indica que al enviar un quantity en formato de símbolo, el sistema debe responder con *400 Bad Request.*
+
+📌*Pasos a Reproducir:*
+
+# Crear o identificar un kit existente (por ejemplo: un id=7).
+# Abrir Postman.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/api/v1/kits/7/products.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+  ""productsList"": [
+    {
+      ""id"": 1,
+      ""quantity"": ""texto""
+    }
+  ]
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:*
+
+* La API debe rechazar la solicitud.
+* Se debe devolver el código *400 Bad Request.*
+* El mensaje debe indicar que el queantity no es válido.
+
+📌*Resultado actual:*
+
+* La API rechaza la +solicitud.
+* Se devuelve el código *500 internal server error.*
+* El sistema no valida la cantidad.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: api/v1/kits/:id/products",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,25/abr/26 8:51 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260426-005109.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10346,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@6aa57de,,,,,,,,,,,dark_green,,,,0|i00073:,,,,,,,,,,,,,,,Por hacer,25/abr/26 8:56 PM
+La API no permite agregar un id con símbolo como cantidad a un kit en el endpoint api/v1/kits/:id/products,ANA-16,10370,Error,Tareas por hacer,ANA,"Informe de Errores Sprint4 - Ana Medina, QA Grupo 71 - 4to. sprint",software,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,Medium,,,,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,25/abr/26 9:22 PM,25/abr/26 9:22 PM,,,,0,"📌*Descripción:*
+
+Al intentar agregar un campo id como simbolo (“@”) un kit válido, La API no permite agregarlo y devuelve un código *500 internal server error.*
+
+Esto contradice el requerimiento esperado que indica que al enviar un quantity como texto, el sistema debe responder con *400 Bad Request.*
+
+📌*Pasos a Reproducir:*
+
+# Crear o identificar un kit existente (por ejemplo: un id=7).
+# Abrir Postman.
+# Seleccionar el método POST.
+# Ingresar la URL: {{server}}/api/v1/kits/7/products.
+# Ingresar a la pestaña *Body* ➡️  *raw* ➡️ *JSON*
+# Enviar el siguiente cuerpo de la solicitud:
+# {
+  ""productsList"": [
+    {
+      ""id"": “@”,
+      ""quantity"": 1
+    }
+  ]
+}
+# Hacer clic en *Send.*
+# Observar la respuesta.
+
+📌*Resultado esperado:* 
+
+* La API debe rechazar la solicitud.
+* Se debe devolver el código *400 Bad Request.*
+* El mensaje debe indicar que el quantity no es válido.
+
+📌*Resultado actual:* 
+
+* La API no acepta la solicitud.
+* Se devuelve el código *500 server internal.*
+* El sistema valida que el producto no se agrega.
+
+📌Configuración:
+
+* Herramienta: POSTMAN
+* Método: POST
+* ENDPOINT: api/v1/kits/:id/products",,Ana Laura Medina Hernández,712020:7a208fac-5a63-43d1-819d-008f82514f14,,,,,,,,,25/abr/26 9:21 PM;d4af7c05-bd90-48c9-96eb-a699b3668412;image-20260426-012105.png;https://lauram2218.atlassian.net/rest/api/3/attachment/content/10348,,,com.atlassian.servicedesk.plugins.approvals.internal.customfield.ApprovalsCFValue@4ce896e7,,,,,,,,,,,teal,,,,0|i0007b:,,,,,,,,,,,,,,,Por hacer,25/abr/26 9:22 PM
